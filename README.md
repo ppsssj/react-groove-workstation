@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# React × Tone.js Groove Workstation
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React와 Tone.js로 만든 간단한 4트랙 · 16스텝 시퀀서입니다.  
+브라우저에서 바로 드럼/베이스/코드/리드 패턴을 만들고 재생해 볼 수 있습니다.
 
-## Available Scripts
+## Tech Stack
 
-In the project directory, you can run:
+- React (CRA 기반)
+- Tone.js
+- Vanilla CSS
 
-### `npm start`
+## 주요 기능
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 시퀀서 구조
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 4개의 트랙
+  - Drum
+  - Bass
+  - Chord
+  - Lead
+- 16-Step Grid
+  - 각 셀 클릭으로 on/off (보라색으로 활성화)
+  - 현재 재생 중인 스텝은 하이라이트 처리
 
-### `npm test`
+### 트랙별 컨트롤
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Instrument Type Select**
+  - Drum: `Acoustic / Electro`
+  - Bass: `Sub / Pluck`
+  - Chord: `Warm Pad / Keys`
+  - Lead: `Soft / Sharp`
+  - 선택한 타입에 따라 음계/리듬/느낌이 달라지도록 Tone.js에서 분기 처리
 
-### `npm run build`
+- **패턴 유틸리티**
+  - `Rnd` : 해당 트랙의 패턴을 랜덤으로 채우기
+  - `Clr` : 해당 트랙의 패턴 비우기
+  - `M`   : 트랙 mute 토글
+  - `Vol` : 트랙별 볼륨 슬라이더 (dB)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 글로벌 컨트롤
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- 상단 우측 **BPM 슬라이더** (기본 105)
+- `Play / Stop` 버튼으로 Transport 제어
+- `Rnd All` : 모든 트랙에 랜덤 패턴 생성
+- `Clear All` : 모든 트랙 패턴 초기화
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 프로젝트 실행 방법
 
-### `npm run eject`
+```bash
+# 패키지 설치
+npm install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# 개발 서버 실행
+npm start

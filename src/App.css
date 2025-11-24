@@ -1,38 +1,362 @@
-.App {
-  text-align: center;
+/* ===== Global reset / base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #000 100%);
+  color: #e5e7eb;
 }
 
-.App-header {
-  background-color: #282c34;
+/* ===== App layout ===== */
+
+.app-root {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+  background: transparent;
+}
+
+.app-card {
+  width: min(1100px, 100%);
+  background: radial-gradient(circle at top left, #020617 0, #020617 35%, #020617 100%);
+  border-radius: 24px;
+  padding: 20px 24px 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+/* ===== Header / title / transport ===== */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title-block h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.title-block p {
+  margin: 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bpm-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5f5;
+}
+
+.bpm-control input[type="range"] {
+  width: 130px;
+}
+
+.bpm-value {
+  min-width: 32px;
+  text-align: right;
+}
+
+/* 재생 버튼 */
+.controls button {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: radial-gradient(circle at 20% 0%, #1f2937 0, #020617 55%);
+  color: #f9fafb;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  transition: background 0.18s ease, transform 0.12s ease,
+    box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.controls button:hover {
+  border-color: #a855f7;
+  background: radial-gradient(circle at 0 0, #4c1d95 0, #020617 60%);
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.4),
+    0 12px 30px rgba(15, 23, 42, 0.9);
+  transform: translateY(-0.5px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.controls button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.9);
+}
+
+/* ===== Pattern tools (Rnd All / Clear All) ===== */
+
+.pattern-tools {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pattern-tools button {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #020617;
+  color: #e5e7eb;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.pattern-tools button:hover {
+  background: #111827;
+  border-color: #a855f7;
+}
+
+/* ===== Sequencer grid ===== */
+
+.grid {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 왼쪽 1컬럼(트랙 라벨 영역) + 16 스텝 */
+.grid-header-row {
+  display: grid;
+  grid-template-columns: 360px repeat(16, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 360px repeat(16, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 4px;
+}
+
+/* 헤더 왼쪽 셀 */
+.grid-track-label-cell--header {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+/* 일반 왼쪽 트랙 셀 */
+.grid-track-label-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: radial-gradient(circle at left top, #020617 0, #020617 60%);
+  gap: 8px;
+}
+
+.track-label-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.track-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.track-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 트랙 내부 컨트롤(악기·Rnd·Clr·M·Vol) */
+.track-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+/* 스텝 인덱스 (1~16) */
+.grid-step-index {
+  font-size: 10px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.grid-step-index--active {
+  color: #e5e7eb;
+}
+
+/* ===== Track side controls ===== */
+
+.instrument-select {
+  background: #020617;
+  color: #e5e7eb;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  padding: 2px 8px;
+  font-size: 10px;
+  outline: none;
+  max-width: 90px;
+}
+
+.instrument-select:focus {
+  border-color: #a855f7;
+}
+
+.mini-btn {
+  padding: 3px 6px;
+  font-size: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #020617;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: #a855f7;
+  background: #0b1120;
+}
+
+.mute-btn {
+  padding: 3px 8px;
+  font-size: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #020617;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.mute-btn--active {
+  background: #ef4444;
+  border-color: #fecaca;
+  color: #111827;
+}
+
+.track-vol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.track-vol-label {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+.track-vol input[type="range"] {
+  width: 70px;
+}
+
+/* ===== Step cells ===== */
+
+.step-cell {
+  position: relative;
+  border: 1px solid rgba(75, 85, 99, 0.6);
+  border-radius: 10px;
+  height: 26px;
+  background: rgba(15, 23, 42, 0.65);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: border-color 0.12s ease, background 0.12s ease,
+    box-shadow 0.16s ease, transform 0.05s ease;
+}
+
+.step-cell:hover {
+  border-color: rgba(129, 140, 248, 0.9);
+}
+
+/* 활성화된 셀 */
+.step-cell--active {
+  background: radial-gradient(circle at 20% 0%, #a855f7 0, #4c1d95 45%, #1e1b4b 100%);
+  border-color: rgba(191, 219, 254, 0.9);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6),
+    0 8px 20px rgba(15, 23, 42, 0.9);
+}
+
+/* 현재 스텝 하이라이트(테두리) */
+.step-cell--current {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.8),
+    0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+/* ===== Footer ===== */
+
+.app-footer {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 960px) {
+  .app-card {
+    padding: 16px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .grid-header-row,
+  .grid-row {
+    grid-template-columns: 230px repeat(16, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .grid-header-row,
+  .grid-row {
+    grid-template-columns: 210px repeat(16, minmax(18px, 1fr));
+  }
+
+  .track-vol input[type="range"] {
+    width: 56px;
+  }
+
+  .instrument-select {
+    max-width: 80px;
   }
 }
